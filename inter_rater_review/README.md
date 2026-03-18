@@ -63,14 +63,16 @@ Each case folder contains the artifacts needed for labeling, typically:
 
 Record your labels in `labels_template.csv` using the following columns:
 
+### Required fields
 - `cve_id`
+- `file_path`
+- `line_number`
 - `cause`
 - `operation`
 - `error`
 - `failure`
 
-Optional (recommended for discussion):
-
+### Optional (recommended for discussion)
 - `cause_comment`
 - `operation_comment`
 - `error_comment`

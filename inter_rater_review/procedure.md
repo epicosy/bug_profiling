@@ -1,4 +1,4 @@
-# Labeling Guidelines
+# Labeling Procedure
 
 ## Overview
 
@@ -9,102 +9,106 @@ This task consists of labeling vulnerabilities using four fields:
 - **Error**
 - **Failure**
 
-Each vulnerability is provided with a **patch diff**, a **CVE description**, and optionally **crash information**.
+Each case includes:
+- a **patch diff**
+- a **CVE description**
+- optional **crash information**
 
-Your goal is to determine these labels based on the provided evidence.
-
----
-
-## General Procedure
-
-For each vulnerability, reconstruct a bug–error–failure chain using the provided artifacts.
-
-### Step 1 — Extract manifestation (CVE description)
-
-Read the CVE description and identify:
-
-- **Weakness** — the type of issue (e.g., buffer overflow, use-after-free, injection)
-- **Impact** — what the vulnerability enables (e.g., execute code, crash, data leak)
-
-Assign:
-
-- **Error** ← from the weakness  
-- **Failure** ← from the impact  
-
-### Crash information (if available)
-
-Use crash information to confirm or refine the labels:
-
-- error type (e.g., heap-use-after-free) → confirms **Error**
-- observed outcome (e.g., crash) → confirms **Failure**
+Your goal is to reconstruct the **bug → error → failure chain**, focusing on the **root cause bug in the original code**.  
+The patch is only used as evidence to infer what was wrong.
 
 ---
 
-### Step 2 — Inspect the patch (root cause)
+## Procedure
 
-Inspect the patch diff to understand what was changed in the code.
+### Step 1 — Identify Error and Failure (from CVE)
 
-Focus on:
+From the CVE description:
 
-- the condition, check, or computation that was modified
-- the affected function and code location
-- how the fix changes control flow or data handling
+- **Error** ← the observed runtime issue (e.g., buffer overflow, use-after-free)
+- **Failure** ← the externally observable impact (e.g., crash, code execution, data leak)
 
-Identify:
-
-- what behavior in the original code is being corrected
-- where in the code the change is applied
+If crash data is available:
+- use it to confirm or refine these labels
 
 ---
 
-### Step 3 — Classify the bug (Cause and Operation)
+### Step 2 — Locate and understand the bug (from patch)
 
-Using the patch inspection from Step 2, assign:
+The patch may span multiple files. Your first task is to locate the **relevant bug**.
+
+#### 2.1 Select location
+
+- Identify the file containing the **core fix**
+- Extract:
+  - `file_path` (from diff header)
+  - `line_number` — line of the buggy code, based on the diff context (use the line corresponding to the removed or modified code, `-`)
+- Focus on the **buggy code**, typically shown as removed lines (`-`) in the diff
+
+If multiple candidates exist, choose the one that best represents the **root cause**.
+
+#### 2.2 Infer the bug
+
+Determine:
+
+- what was wrong in the original code
+- what was missing or incorrect (e.g., check, validation, bounds)
+- how this leads to the vulnerability
+
+---
+
+### Step 3 — Assign Cause and Operation
+
+Based on the bug identified in Step 2:
 
 - **Cause** — what is wrong in the code
-- **Operation** — what kind of action the code is performing
+- **Operation** — what the code is doing when the bug occurs
 
-Refer to:
+Use:
+- `definitions.md`
+- `decision_rules.md`
+- `examples.md`
 
-- `definitions.md` for label meanings  
-- `decision_rules.md` for selection rules and disambiguation  
-- `examples.md` for recurring patterns  
-
-Select exactly one value for **Cause** and **Operation** based on the patch evidence.
+Select exactly **one label per field**.
 
 ---
 
-### Step 4 — Consistency check
+### Step 4 — Sanity check
 
-Ensure the labels form a coherent chain:
+Ensure consistency:
 
 - **Cause + Operation** should plausibly explain the **Error**
-- **Failure** should match the impact described in the CVE (and crash, if available)
+- **Error** should lead to the **Failure**
+
+Also verify:
+- selected `file_path:line_number` corresponds to the bug location
 
 ---
 
-### Step 5 — Record labels
+### Step 5 — Record results
 
-Record the final labels in the output file.
+Fill in:
 
-- Assign exactly one value for each field:
-  - Cause
-  - Operation
-  - Error
-  - Failure
+- `cve_id`
+- `file_path`
+- `line_number`
+- `cause`
+- `operation`
+- `error`
+- `failure`
 
-- Use the comment fields to document:
-  - uncertainty
-  - alternative interpretations
-  - missing or unclear evidence
-
----
-
-## Notes
-
-- Assign exactly **one label per field**
-- Use the **provided definitions only**
-- If unsure, choose the **closest matching label**
-- Use the comment fields in the CSV to explain uncertainty
+Optional:
+- use comment fields to explain uncertainty or assumptions
 
 ---
+
+## Notes (quick reference)
+
+- Label the **bug**, not the fix
+- Use the patch to infer what was wrong
+- Do not label based on the added (`+`) code alone — always infer the bug from what was changed
+- Prefer `-` lines (buggy code) over `+` lines
+- If multiple files are changed, pick the **root cause location**
+- If multiple lines apply, choose the **most representative one**
+- `line_number` should refer to the **buggy (pre-fix) code** when possible
+- One label per field, using only the provided definitions
