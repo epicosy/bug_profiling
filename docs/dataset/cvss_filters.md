@@ -4,7 +4,7 @@ This document specifies the CVSSv3 constraints used to identify vulnerabilities 
 
 ## CVSSv3 Constraints and Operational Rationale
 
-For each CVE with a valid and internally consistent CVSSv3 assessment, we apply the constraints below. Failure to satisfy any single condition disqualifies the CVE.
+For each CVE with a valid and internally consistent CVSSv3 assessment (see [CVSSv3 inconsistency score](cvss_inconsistency_score.md)), we apply the constraints below. Failure to satisfy any single condition disqualifies the CVE.
 
 | Metric | Required value | Operational rationale |
 |---|---|---|
