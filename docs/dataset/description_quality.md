@@ -18,7 +18,7 @@ Descriptions passing all three checks are considered **compliant** and eligible 
 
 Eligible descriptions are processed using a deterministic pattern-matching pipeline implemented in the `cve-driller` library: <https://pypi.org/project/cve-driller/>
 
-The extraction logic is based on a curated set of regular expressions designed to capture recurring linguistic templates observed in CVE descriptions. These patterns operationalize the vulnerability concept taxonomy introduced by Evans et al. while adapting the terminology to this study’s setting, for example by renaming *vuln_type* to *weakness*.
+The extraction logic is based on a curated set of regular expressions designed to capture recurring linguistic templates observed in CVE descriptions. These patterns operationalize the vulnerability concept taxonomy introduced by [Evans et al.](http://cveproject.github.io/docs/content/key-details-phrasing.pdf) while adapting the terminology to this study’s setting, for example by renaming *vuln_type* to *weakness*.
 
 Extraction is organized hierarchically, as shown below. Each description is first matched against a small set of generic entry patterns; successful matches trigger increasingly specific templates ordered from information-rich to minimal forms. This strategy maximizes the amount of structured information recovered when available, while still allowing partial extraction in cases where descriptions are concise but informative.
 
