@@ -21,3 +21,12 @@ Independently of status, CVEs are also filtered by NVD tags that indicate semant
 - *unsupported-when-assigned* is treated as **invalid**, indicating that the affected product was already end-of-life at the time of CVE assignment.
 
 The presence of any excluded tag is sufficient to disqualify a CVE.
+
+## Rule Summary
+
+A CVE passes this stage only if:
+
+- Its NVD status is *Analyzed* or *Modified*.
+- It does not carry any excluded tag.
+
+Otherwise, it is excluded as either **invalid** or **incomplete**, according to the rules above.
