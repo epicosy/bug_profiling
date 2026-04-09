@@ -34,12 +34,12 @@ For each resolved commit, we retrieve the full diff and apply additional validat
 
 Validated diffs are summarized at the file level using a dedicated diff-to-text language model: <https://huggingface.co/hks350d/git-diff-to-commit-gemma-3-270m>
 
-Each file-level summary is parsed into a structured form consisting of a high-level fix type, such as *bugfix* or *security*, and a natural-language description of the changes. When multiple candidate files are present, the most probable root-cause location is selected by combining:
+Each file-level summary is parsed into a structured form consisting of a high-level fix type, such as *bugfix* or *security*, and a natural-language description of the changes. When multiple candidate files are present, the most probable bug location is selected by combining:
 
 - Semantic similarity between the original commit message and the generated summaries.
 - A fixed prior over fix types that favors security-relevant and corrective changes.
 
-If no valid summary can be produced, the commit message itself is retained as a fallback root-cause description.
+If no valid summary can be produced, the commit message itself is retained as a fallback patch description.
 
 CVEs for which no patch passes all resolution, validation, and summarization steps are classified as having no resolvable patch and are excluded from the corpus. In practice, these summaries are not always semantically faithful to the underlying change and are therefore used as auxiliary signals rather than as direct representations of the bug.
 
