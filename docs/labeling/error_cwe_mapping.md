@@ -6,33 +6,37 @@ This document defines the error taxonomy used to label the manifestation side of
 
 The taxonomy is grounded in classical dependability and security theory, in which system behavior is analyzed through the fault–error–failure chain. In this model, a *fault* or defect is a static cause, an *error* is a deviation of system state or behavior at runtime, and a *failure* is an externally observable deviation of delivered service. This taxonomy explicitly targets the *error* level.
 
-Its design is informed by three complementary perspectives:
+Its design draws on three complementary perspectives:
 
-- [Dependability theory](https://ieeexplore.ieee.org/document/1335465) formalizes errors as corrupted or inconsistent system states that may lead to failures.
-- [Bazaz and Arthur taxonomy](https://ieeexplore.ieee.org/document/4076705) emphasize violations of constraints associated with system resources and execution assumptions.
-- [MITRE’s vulnerability theory](https://cwe.mitre.org/documents/vulnerability_theory/intro.html) and [CWE guidance](https://cwe.mitre.org/documents/cwe_usage/guidance.html) distinguish root causes, affected resources, and observable manifestations.
+- [Dependability theory](https://ieeexplore.ieee.org/document/1335465), which characterizes errors as invalid or inconsistent runtime states that may lead to failure.
+- [Bazaz and Arthur’s process/object model](https://ieeexplore.ieee.org/document/4076705), which explains vulnerabilities in terms of software processes interacting with computational resources under resource-imposed constraints and process-side assumptions.
+- [MITRE’s vulnerability theory](https://cwe.mitre.org/documents/vulnerability_theory/intro.html) and [CWE guidance](https://cwe.mitre.org/documents/cwe_usage/guidance.html), which distinguish root causes, affected resources, and observable manifestations.
 
-Together, these perspectives motivate a manifestation-side taxonomy that captures how system semantics deviate at runtime, independently of the specific bug that triggered the deviation.
+This taxonomy inherits Bazaz and Arthur’s process/resource abstraction but changes the classification target. Whereas Bazaz and Arthur classify *vulnerabilities* as violable constraints and assumptions associated with resources, this taxonomy classifies the *runtime error manifestations* that arise when such vulnerabilities are exercised. Its purpose is therefore not to explain why a process is vulnerable, but to normalize how its semantics deviate at runtime.
 
 ## Runtime Abstraction
 
-At runtime, a software component, such as a process, service, or module, is abstracted as follows ([grounded in a process/object model of computation](https://ieeexplore.ieee.org/document/4076705)):
+Following Bazaz and Arthur’s process/object model of computation, a software application at runtime is viewed as an executing **process** that accepts input, performs operations, and produces output while using computational resources through the operating system interface. In their model, the main resource classes are **main memory**, **input/output (I/O)**, and, more peripherally for our purposes, **cryptographic resources**.
 
-- An **internal state**, comprising memory, variables, control state, and invariants.
-- A set of **interfaces** through which the component exchanges data with its environment, such as APIs, parsers, IPC, or network inputs and outputs.
-- A set of **external resources** that the component accesses or controls through those interfaces, such as files, databases, devices, interpreters, or other processes.
+For the purposes of error analysis, we restate this process/resource view in a form that makes the manifestation side explicit:
 
-Within this abstraction, an **error** is defined as a deviation of the component’s runtime semantics from its intended specification, affecting either its internal state, its authority over external resources, or the semantic integrity of information exchanged across interfaces.
+- An **internal state**, corresponding primarily to Bazaz and Arthur’s **main memory** resource, comprising the process state held in memory, including stored values, control state, and execution invariants.
+- A set of **interfaces**, corresponding to the process’s use of **I/O** to receive input and produce output, through which data enters and leaves the component.
+- A set of **external resources**, also derived from their **I/O** view of process interaction with the environment, comprising resources the process accesses via those interfaces, such as files, databases, devices, interpreters, or peer services.
+
+This restatement does not change Bazaz and Arthur’s underlying abstraction; it makes explicit, for error analysis purposes, the distinction between the process’s internal operating state and the two main ways it interacts with its environment: exchanging information across interfaces and acting upon external resources. Cryptographic resources remain part of the original model, but are not a primary focus of the present taxonomy.
+
+Bazaz and Arthur use this abstraction to characterize *vulnerabilities* as violable resource constraints and assumptions. Here, the same abstraction is applied at the *error* level: rather than classifying the violated constraint or assumption itself, we classify the runtime semantic deviation that results when a vulnerable condition is exercised.
 
 ## Minimal Semantic Core of Error Deviations
 
-From this model, we derive a minimal, non-overlapping set of error categories. Each category corresponds to a distinct class of runtime semantic deviation:
+From this process/resource abstraction, reinterpreted at the error level, we derive a minimal, non-overlapping set of categories:
 
-- **State Corruption**: violation of the integrity of the component’s internal state, whereby values, control state, or invariants become incorrect or inconsistent.
-- **Authority Violation**: breach of authority or access boundaries governing the component’s interaction with external resources, enabling unauthorized access, modification, or control.
-- **Semantic Corruption**: corruption of the semantic structure or meaning of data crossing a software interface, such that information is interpreted in an unintended domain, for example when data is interpreted as code, commands, or structure despite correct interpreter behavior.
+- **State Corruption**: violation of the integrity of the component’s internal state, whereby stored values, control state, or invariants become incorrect, inconsistent, or unsafe.
+- **Authority Violation**: breach of the authority boundaries governing the component’s interaction with external resources, enabling unauthorized access, modification, disclosure, or control.
+- **Semantic Corruption**: corruption of the intended meaning or structure of data crossing a software interface, such that the receiving component interprets the data in an unintended domain, for example as code, commands, object structure, or control input.
 
-These categories operate strictly at the error level. They describe what deviates at runtime, not the underlying bug, exploit technique, or failure impact.
+These categories operate strictly at the error level. They describe the semantic form of the runtime deviation itself, not the underlying defect, the violated resource constraint, the exploit mechanism, or the externally observed failure.
 
 ## CWE-to-Error Mapping
 
