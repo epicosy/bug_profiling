@@ -1,1 +1,101 @@
-# bug_profiling
+# Profiling Security Bugs in Open-Source Software
+
+> **Note:** The dataset containing the vulnerability analysis, labels, and notes is not yet publicly available. It will be made available upon acceptance of the paper.
+
+This repository contains the artifacts for the paper *"Profiling Security Bugs in Open-Source Software"*, submitted to ISSRE. The paper investigates whether security vulnerabilities can be characterized through **bug profiles** — recurring bug patterns across software contexts — and **manifestation chains** — links between bugs, propagated errors, and observed failures. It analyzes patches for 55 critical vulnerabilities in open-source applications, manually labeling each case across five axes: *cause*, *operation*, *functional area*, *software type*, and *programming language*.
+
+---
+
+## Repository Structure
+
+```
+bug_profiling/
+├── config/ # Configuration files for scripts
+│ ├── language_extension_mapping.json # Maps file extensions to programming languages
+│ └── sankey.json # Layout configuration for Sankey diagrams
+├── data/ # Input data used for case selection and filtering
+│ ├── cve_ids.csv # CVE identifiers collected from NVD
+│ ├── cwe_ids.csv # CWE identifiers used for filtering
+│ ├── invalid_products.csv # Products excluded during scoping
+│ ├── key_details.csv # Key vulnerability details extracted from CVE descriptions (weakness, impact, attacker, etc.)
+│ └── oss_products.csv # Open-source products resolved from CPE entries
+├── docs/ # Documentation for dataset construction and labeling
+│ ├── dataset/ # Rules and criteria used to build the candidate dataset
+│ │ ├── README.md # Overview of the dataset construction process
+│ │ ├── cpe_rules.md # Rules for resolving CPE entries to OSS repositories
+│ │ ├── cvss_filters.md # CVSS-based filtering criteria for case selection
+│ │ ├── cvss_inconsistency_score.md # Scoring method for detecting CVSS inconsistencies
+│ │ ├── cwe_rules.md # CWE-based filtering and exclusion rules
+│ │ ├── description_quality.md # Criteria for assessing CVE description quality and CVE detail extraction process
+│ │ ├── oss_repo_resolution.md # Process for resolving OSS repositories from CPEs
+│ │ ├── patch_resolution.md # Rules for identifying and validating patches
+│ │ └── status_tag_rules.md # Tag rules for tracking case status
+│ └── labeling/ # Taxonomies and mappings used for manual labeling
+│ ├── README.md # Overview of the labeling process and axes
+│ ├── error_cwe_mapping.md # Mapping from CWE entries to error types 
+│ ├── failure_impact_mapping.md # Mapping from impact values to failure types 
+│ ├── functional_area_taxonomy.md # Taxonomy for the functional area label axis
+│ ├── root_cause_taxonomy.md # Taxonomy for the cause and operation label axes
+│ └── software_type_taxonomy.md # Taxonomy for the software type label axis
+├── figures/ # Figures generated for the paper
+│ ├── cwe_categories_comparison.png
+│ ├── heatmap_*_functional_area_operation_label.png
+│ ├── heatmap_*_language_operation_label.png
+│ ├── heatmap_*_software_type_operation_label.png
+│ ├── hierarchical_regex_extraction.png
+│ └── sankey_*.png
+├── results/ # Aggregated counts derived from the data
+│ ├── cve_counts.json # CVE counts at various filtering stages
+│ ├── extraction_counts.json # Counts from the CVE detail extraction step
+│ └── products_counts.json # Counts of resolved OSS products
+├── scripts/ # Python scripts for data collection and visualization
+│ ├── get_cve_ids.py # Collects CVE IDs from NVD matching the scoping criteria
+│ ├── get_cwe_ids.py # Retrieves CWE IDs relevant to the study
+│ ├── get_oss_products.py # Resolves OSS products from CPE data
+│ ├── extract_key_details.py # Extracts vulnerability and patch details per CVE
+│ ├── requirements.txt # Python dependencies for the scripts
+│ └── plots/ # Scripts for generating the paper's figures
+│   ├── heatmap_context.py # Heatmaps of root cause labels across context axes
+│   ├── sankey_chain.py # Sankey diagram for cause–error–failure chains
+│   ├── sankey_confined_cves.py # Sankey for CVEs after confinement filtering
+│   ├── sankey_critical_oss_cves.py # Sankey for critical OSS CVEs
+│   ├── sankey_curated_cves.py # Sankey for the metadata curated CVEs
+│   └── sankey_extraction.py # Sankey for the key detail extraction stage
+└── 
+```
+
+
+---
+
+## Getting Started
+
+### Requirements
+
+Install the Python dependencies before running any script:
+
+```bash
+pip install -r scripts/requirements.txt
+```
+
+### Data Collection
+
+The scripts under `scripts/` reproduce the data collection pipeline in the following order:
+
+1. **`scripts/get_oss_products.py`** — Resolves CPE entries to open-source product repositories. Output: `data/oss_products.csv`.
+2. **`scripts/get_cwe_ids.py`** — Retrieves active CWE IDs. Output: `data/cwe_ids.csv`.
+3. **`scripts/get_cve_ids.py`** — Queries NVD for CVE IDs matching the scoping criteria (critical severity, OSS products, etc.). Output: `data/cve_ids.csv`.
+4. **`scripts/extract_key_details.py`** — Extracts vulnerability details and patch commits per CVE. Output: `data/key_details.csv`.
+
+
+### Figures
+
+Each script in `scripts/plots/` generates one or more of the figures in `figures/`. They take the files in `data/` as input and use the layout settings in `config/sankey.json`.
+
+---
+
+## Documentation
+
+The `docs/` directory documents the implementation details on dataset construction and the background on the classification used for labeling:
+
+- **`docs/dataset/`** — Covers the scoping rules applied to CVE, CWE, CPE, and CVSS data, as well as the criteria for patch resolution and description quality assessment. Reviewers seeking to understand how the 55 cases were selected should start with `docs/dataset/README.md`.
+- **`docs/labeling/`** — Contains the taxonomies used for each label axis (*cause*, *operation*, *functional area*, *software type*) and the mappings used to derive error and failure labels. Reviewers seeking to understand the labeling methodology should start with `docs/labeling/README.md`.
