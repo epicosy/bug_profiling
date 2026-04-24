@@ -1,0 +1,9 @@
+{
+  "total": 4324,
+  "multi_sentence": 1993,
+  "grammatically_unacceptable": 512,
+  "matched": 924,
+  "has_entities": 451,
+  "no_patch": 378,
+  "no_diff_files": 7
+}

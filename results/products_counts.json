@@ -1,0 +1,11 @@
+{
+  "total_cpe_items": 1491866,
+  "total_products": 143002,
+  "purl_cpe_pairs": 2356712,
+  "product_repo_pairs": 20016,
+  "invalid_products": 3644,
+  "git_products": 16073,
+  "git_app_products": 15329,
+  "repos_not_found": 454,
+  "resolvable_oss_products": 14876
+}

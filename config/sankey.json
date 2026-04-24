@@ -1,0 +1,54 @@
+{
+  "sankey_theme": {
+    "bgcolor": "#F0F0F6",
+    "font": {
+      "family": "Arial, sans-serif",
+      "size": 24,
+      "color": "#002200"
+    },
+    "node": {
+      "pad": 30,
+      "thickness": 35,
+      "line": {
+        "color": "#002200",
+        "width": 1.5
+      },
+    "color": [
+      "#AFB6CC", "#A7AFC8", "#9FA8C3", "#98A1BF",
+      "#909ABA", "#8993B6", "#828CB2", "#7B85AD",
+      "#757FA9", "#7079A4", "#6A739F", "#656D9A",
+      "#606896", "#5C6391", "#575E8C", "#535987",
+      "#505583", "#4C517F", "#494D7A", "#454976",
+      "#414571", "#3D416D", "#393D68", "#2A3145"
+    ]
+    },
+    "link": {
+      "color": "#22553333",
+      "colorscale": "Viridis"
+    }
+  },
+  "layered_link_colors": {
+    "cause": "rgba(175,182,204,0.35)",
+    "operation": "rgba(134,138,187,0.35)",
+    "functional_area": "rgba(111,119,155,0.35)",
+    "error": "rgba(82,97,128,0.35)",
+    "affected_resource": "rgba(42,49,69,0.35)"
+  },
+  "layer_info": {
+    "colors": [
+      "rgb(175,182,204)",
+      "rgb(134,138,187)",
+      "rgb(111,119,155)",
+      "rgb(82,97,128)",
+      "rgb(42,49,69)"
+    ],
+    "names": [
+      "Cause",
+      "Operation",
+      "Functional Area",
+      "Error",
+      "Resource"
+    ],
+    "positions": [0.013, 0.255, 0.5, 0.743, 0.987]
+  }
+}
