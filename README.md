@@ -99,6 +99,7 @@ Each script in `scripts/plots/` generates one or more of the figures in `figures
 ---
 
 ## Documentation
+> **Note:** Please refer to the appendix in the paper for the most recent version of the labeling documentation.
 
 The `docs/` directory documents the implementation details on dataset construction and the background on the classification used for labeling:
 
