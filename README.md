@@ -2,7 +2,8 @@
 
 > **Note:** The dataset containing the vulnerability analysis, labels, and notes is not yet publicly available. It will be made available upon acceptance of the paper.
 
-This repository contains the artifacts for the paper *"Profiling Security Bugs in Open-Source Software"*, submitted to ISSRE. The paper investigates whether security vulnerabilities can be characterized through **bug profiles** — recurring bug patterns across software contexts — and **manifestation chains** — links between bugs, propagated errors, and observed failures. It analyzes patches for 55 critical vulnerabilities in open-source applications, manually labeling each case across five axes: *cause*, *operation*, *functional area*, *software type*, and *programming language*.
+This repository contains the artifacts for the paper *"Profiling Security Bugs in Open-Source Software"*, submitted to EMSE. 
+The paper investigates whether security vulnerabilities can be characterized through **bug profiles** — recurring bug patterns across software contexts — and **manifestation chains** — links between bugs, propagated errors, and observed failures. It analyzes patches for 55 critical vulnerabilities in open-source applications, manually labeling each case across five axes: *cause*, *operation*, *functional area*, *software type*, and *programming language*.
 
 ---
 
@@ -18,6 +19,8 @@ bug_profiling/
 │ ├── cwe_ids.csv # CWE identifiers used for filtering
 │ ├── invalid_products.csv # Products excluded during scoping
 │ ├── key_details.csv # Key vulnerability details extracted from CVE descriptions (weakness, impact, attacker, etc.)
+│ ├── annotator_irr_labels.csv # Annotator's labels for IRR study
+│ ├── reviewer_irr_labels.csv # Reviewer's labels for IRR study
 │ └── oss_products.csv # Open-source products resolved from CPE entries
 ├── docs/ # Documentation for dataset construction and labeling
 │ ├── dataset/ # Rules and criteria used to build the candidate dataset
@@ -53,6 +56,8 @@ bug_profiling/
 │ ├── get_cwe_ids.py # Retrieves CWE IDs relevant to the study
 │ ├── get_oss_products.py # Resolves OSS products from CPE data
 │ ├── extract_key_details.py # Extracts vulnerability and patch details per CVE
+│ ├── irr_score.py # Computes IRR scores using Cohen's kappa
+│ ├── pick_cases.py # Randomly selects 15 cases from the dataset for the IRR study
 │ ├── requirements.txt # Python dependencies for the scripts
 │ └── plots/ # Scripts for generating the paper's figures
 │   ├── heatmap_context.py # Heatmaps of root cause labels across context axes
