@@ -97,11 +97,22 @@ The `data/` directory contains the datasets and metadata files used across the d
 
 ### Requirements
 
-Install the Python dependencies before running any script:
+#### Environment & Dependencies
+
+- **Python Runtime**: Python 3.10.7
+- **Dependencies**: Install the Python packages via:
 
 ```bash
 pip install -r scripts/requirements.txt
 ```
+
+#### External Data Prerequisites
+
+Running the data collection scripts requires the following external datasets:
+- **NVD JSON Data Feeds**: NVD JSON data feeds dated 31-12-2025 ([commit `8d0e8eb`](https://github.com/fkie-cad/nvd-json-data-feeds/commit/8d0e8eba64c0d6bf09c49fbf45fbcd5c17cc8a60)).
+- **NVD CPE Dictionary**: NVD CPE Dictionary in JSON format (CPE specification version 2.3), corresponding to the snapshot dated 29-12-2025.
+
+#### Credentials & Configuration
 
 Some scripts require additional credentials and configuration:
 - **`GITHUB_TOKEN`**: A GitHub personal access token must be set as an environment variable for running `scripts/get_oss_products.py` and `scripts/extract_key_details.py`.
