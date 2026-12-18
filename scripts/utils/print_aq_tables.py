@@ -124,10 +124,13 @@ def print_3way_table(x_col, y_col="operation_label", cause_col="cause_label", ta
     print("=" * len(title))
     cause_series = pd.Categorical(dataset[cause_col], categories=["Missing", "Incorrect"], ordered=True)
     counts = pd.crosstab([cause_series, dataset[y_col]], dataset[x_col], rownames=[cause_col, y_col])
-    percentages = (counts / len(dataset)) * 100
+    
+    cause_totals = dataset[cause_col].value_counts()
+    cause_denominators = counts.index.get_level_values(cause_col).astype(str).map(cause_totals).fillna(0).to_numpy()
+    percentages = (counts.div(cause_denominators, axis=0)).fillna(0.0) * 100
 
     total_counts = counts.sum(axis=0)
-    total_percentages = (total_counts / len(dataset)) * 100
+    total_percentages = (total_counts / len(dataset)) * 100 if len(dataset) > 0 else total_counts * 0
 
     counts_total = counts.copy()
     counts_total.loc[("Total", ""), :] = total_counts
@@ -149,7 +152,7 @@ def print_3way_table(x_col, y_col="operation_label", cause_col="cause_label", ta
         print(counts_total)
 
     if table_format in ("percentages", "all"):
-        print("\nPercentages (% of total dataset):")
+        print("\nPercentages (% of category):")
         print(percentages_total.round(1))
 
 
