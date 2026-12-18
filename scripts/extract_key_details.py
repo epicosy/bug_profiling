@@ -32,9 +32,11 @@ nvd_data_path = Path("~/.nvdutils/nvd-json-data-feeds")
 
 dataset_path = data_path / "cve_ids.csv"
 extraction_counts_path = results_path / "extraction_counts.json"
+acceptability_score_path = results_path / "acceptability_scores.json"
 language_extension_mapping_path = config_path / "language_extension_mapping.json"
 
 
+ACCEPTABILITY_SCORE_THRESHOLD = 0.5
 TARGET_EXTENSIONS = [_v for lst in json.load(open(language_extension_mapping_path, "r"))["primary"].values() for _v in lst]
 TARGET_EXTENSIONS.extend([".pyx", ".pxd", ".cu", ".sh"])
 
@@ -519,6 +521,7 @@ def select_most_probable_summary(
 
 
 def main():
+    acceptability_scores = {}
     df = pd.read_csv(dataset_path)
     extraction_counts = ExtractionCounts(total=len(df))
 
@@ -551,7 +554,10 @@ def main():
             extraction_counts.multi_sentence += 1
             continue
 
-        if not linguistic_acceptability_classifier(clean_text, 0.5):
+        acceptability_score = linguistic_acceptability_classifier.acceptable_score(clean_text)
+        acceptability_scores[cve.id] = acceptability_score
+
+        if acceptability_score < ACCEPTABILITY_SCORE_THRESHOLD:
             extraction_counts.grammatically_unacceptable += 1
             # print(f"{cve.id} labeled as unacceptable: {description}")
             continue
@@ -603,6 +609,10 @@ def main():
 
     with extraction_counts_path.open("w") as f:
         json_str = extraction_counts.model_dump_json(indent=2)
+        f.write(json_str)
+
+    with acceptability_score_path.open("w") as f:
+        json_str = json.dumps(acceptability_scores, indent=2)
         f.write(json_str)
 
     new_df = pd.DataFrame(new_rows)

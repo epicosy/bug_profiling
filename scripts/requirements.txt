@@ -1,5 +1,7 @@
 nvdutils>=3.5.1
 pandas>=2.2.3
+matplotlib>=3.9.0
+seaborn>=0.13.2
 packageurl-python>=0.16.0
 github_lib>=0.10.0
 plotly>=6.1.2
@@ -7,3 +9,4 @@ kaleido>=0.2.1
 pydantic-cwe>=0.1.2
 cve_driller>=0.2.4
 sentence-transformers>=5.1.1
+openpyxl>=3.1.5
