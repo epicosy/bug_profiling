@@ -3,7 +3,7 @@
 > **Note:** The dataset containing the vulnerability analysis, labels, and notes is not yet publicly available. It will be made available upon acceptance of the paper.
 
 This repository contains the artifacts for the paper *"Profiling Security Bugs in Open-Source Software"*, submitted to EMSE. 
-The paper investigates whether security vulnerabilities can be characterized through **bug profiles** — recurring bug patterns across software contexts — and **manifestation chains** — links between bugs, propagated errors, and observed failures. It analyzes patches for 55 critical vulnerabilities in open-source applications, manually labeling each case across five axes: *cause*, *operation*, *functional area*, *software type*, and *programming language*.
+The paper investigates whether security vulnerabilities can be characterized through **bug profiles** — recurring bug patterns across software contexts — and **manifestation chains** — links between bugs, propagated errors, and observed failures. It analyzes patches for 58 critical vulnerabilities in open-source applications, manually labeling each case across five axes: *cause*, *operation*, *functional area*, *software type*, and *programming language*.
 
 ---
 
@@ -51,21 +51,24 @@ bug_profiling/
 │ ├── cve_counts.json # CVE counts at various filtering stages
 │ ├── extraction_counts.json # Counts from the CVE detail extraction step
 │ └── products_counts.json # Counts of resolved OSS products
-├── scripts/ # Python scripts for data collection and visualization
+├── scripts/ # Python scripts for data collection, visualization, and utilities
 │ ├── get_cve_ids.py # Collects CVE IDs from NVD matching the scoping criteria
 │ ├── get_cwe_ids.py # Retrieves CWE IDs relevant to the study
 │ ├── get_oss_products.py # Resolves OSS products from CPE data
 │ ├── extract_key_details.py # Extracts vulnerability and patch details per CVE
-│ ├── irr_score.py # Computes IRR scores using Cohen's kappa
-│ ├── pick_cases.py # Randomly selects 15 cases from the dataset for the IRR study
 │ ├── requirements.txt # Python dependencies for the scripts
-│ └── plots/ # Scripts for generating the paper's figures
-│   ├── heatmap_context.py # Heatmaps of root cause labels across context axes
-│   ├── sankey_chain.py # Sankey diagram for cause–error–failure chains
-│   ├── sankey_confined_cves.py # Sankey for CVEs after confinement filtering
-│   ├── sankey_critical_oss_cves.py # Sankey for critical OSS CVEs
-│   ├── sankey_curated_cves.py # Sankey for the metadata curated CVEs
-│   └── sankey_extraction.py # Sankey for the key detail extraction stage
+│ ├── plots/ # Scripts for generating the paper's figures
+│ │   ├── heatmap_context.py # Heatmaps of root cause labels across context axes
+│ │   ├── sankey_chain.py # Sankey diagram for cause–error–failure chains
+│ │   ├── sankey_confined_cves.py # Sankey for CVEs after confinement filtering
+│ │   ├── sankey_critical_oss_cves.py # Sankey for critical OSS CVEs
+│ │   ├── sankey_curated_cves.py # Sankey for the metadata curated CVEs
+│ │   └── sankey_extraction.py # Sankey for the key detail extraction stage
+│ └── utils/ # Utility scripts for stats, IRR scores, and other helpers
+│     ├── history.py # Tracks dataset revisions and history
+│     ├── irr_score.py # Computes IRR scores using Cohen's kappa
+│     ├── pick_cases.py # Randomly selects 15 cases from the dataset for the IRR study
+│     └── stats.py # Computes dataset and prompt statistics
 └── 
 ```
 
@@ -82,15 +85,22 @@ Install the Python dependencies before running any script:
 pip install -r scripts/requirements.txt
 ```
 
+Some scripts require additional credentials and configuration:
+- **`GITHUB_TOKEN`**: A GitHub personal access token must be set as an environment variable for running `scripts/get_oss_products.py` and `scripts/extract_key_details.py`.
+- **Hugging Face**: `scripts/extract_key_details.py` requires Hugging Face authentication configured (e.g., via `huggingface-cli login` or by setting the `HF_TOKEN` environment variable).
+
 ### Data Collection
 
 The scripts under `scripts/` reproduce the data collection pipeline in the following order:
 
-1. **`scripts/get_oss_products.py`** — Resolves CPE entries to open-source product repositories. Output: `data/oss_products.csv`.
+1. **`scripts/get_oss_products.py`** — Resolves CPE entries to open-source product repositories (requires a GitHub token). Output: `data/oss_products.csv`.
 2. **`scripts/get_cwe_ids.py`** — Retrieves active CWE IDs. Output: `data/cwe_ids.csv`.
 3. **`scripts/get_cve_ids.py`** — Queries NVD for CVE IDs matching the scoping criteria (critical severity, OSS products, etc.). Output: `data/cve_ids.csv`.
-4. **`scripts/extract_key_details.py`** — Extracts vulnerability details and patch commits per CVE. Output: `data/key_details.csv`.
+4. **`scripts/extract_key_details.py`** — Extracts vulnerability details and patch commits per CVE (requires a GitHub token and Hugging Face configured). Output: `data/key_details.csv`.
 
+### Utilities
+
+The `scripts/utils/` directory contains utility scripts for computing dataset statistics, calculating inter-rater reliability (IRR) scores, randomly selecting cases for review, and tracking dataset revisions, among others.
 
 ### Figures
 

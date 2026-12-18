@@ -1,7 +1,7 @@
 import pandas as pd
 from pathlib import Path
 
-root_path = Path(__file__).parent.parent
+root_path = Path(__file__).parent.parent.parent
 data_path = root_path / "data"
 
 dataset_path = data_path / "final_dataset.csv"

@@ -3,7 +3,7 @@ import pandas as pd
 from pathlib import Path
 from sklearn.metrics import cohen_kappa_score, accuracy_score
 
-root_path = Path(__file__).parent.parent
+root_path = Path(__file__).parent.parent.parent
 data_path = root_path / "data"
 
 annotator_irr_labels_path = data_path / "annotator_irr_labels.csv"
