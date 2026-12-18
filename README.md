@@ -15,13 +15,15 @@ bug_profiling/
 │ ├── language_extension_mapping.json # Maps file extensions to programming languages
 │ └── sankey.json # Layout configuration for Sankey diagrams
 ├── data/ # Input data used for case selection and filtering
+│ ├── annotation_history.xlsx # Logs and tracking records of annotation sessions
+│ ├── annotator_irr_labels.csv # Annotator's labels for IRR study
 │ ├── cve_ids.csv # CVE identifiers collected from NVD
 │ ├── cwe_ids.csv # CWE identifiers used for filtering
 │ ├── invalid_products.csv # Products excluded during scoping
 │ ├── key_details.csv # Key vulnerability details extracted from CVE descriptions (weakness, impact, attacker, etc.)
-│ ├── annotator_irr_labels.csv # Annotator's labels for IRR study
-│ ├── reviewer_irr_labels.csv # Reviewer's labels for IRR study
-│ └── oss_products.csv # Open-source products resolved from CPE entries
+│ ├── oss_products.csv # Open-source products resolved from CPE entries
+│ ├── reconciliation.xlsx # Discrepancy reconciliation between annotator and reviewer labels
+│ └── reviewer_irr_labels.csv # Reviewer's labels for IRR study
 ├── docs/ # Documentation for dataset construction and labeling
 │ ├── dataset/ # Rules and criteria used to build the candidate dataset
 │ │ ├── README.md # Overview of the dataset construction process
@@ -72,6 +74,22 @@ bug_profiling/
 └── 
 ```
 
+
+---
+
+## Data Directory
+
+The `data/` directory contains the datasets and metadata files used across the data collection, scoping, extraction, and validation pipeline:
+
+- **`annotation_history.xlsx`** — Tracking logs and session records for manual annotation, capturing annotation dates, time durations, and tool interaction sessions.
+- **`annotator_irr_labels.csv`** — Root cause labels (*cause*, *operation*), patch URLs, and bug notes assigned by the primary annotator for the 15 cases selected for the Inter-Rater Reliability (IRR) study.
+- **`cve_ids.csv`** — Scoped CVE identifiers retrieved from NVD along with confinement flags (`in_oss_prod`, `is_multi_prod`, `affects_app`, `is_multi_part`).
+- **`cwe_ids.csv`** — Active CWE identifiers along with their names, abstraction levels, and categories used for filtering and categorization.
+- **`invalid_products.csv`** — CPE product entries excluded during scoping, annotated with exclusion reasons (e.g., deprecated, non-OSS, hardware, OS).
+- **`key_details.csv`** — Vulnerability and patch details extracted from CVE descriptions (including weakness, attacker, impact, component, file name, and patch commit SHA).
+- **`oss_products.csv`** — Open-source products resolved from CPE entries, mapping vendor and product identifiers to their corresponding GitHub repository owners and names.
+- **`reconciliation.xlsx`** — Label reconciliation sheet for the IRR study, documenting initial discrepancies between the annotator and reviewer, discussion notes, and final reconciled labels.
+- **`reviewer_irr_labels.csv`** — Root cause labels (*cause*, *operation*), comments, and notes independently assigned by the secondary reviewer for the IRR study cases.
 
 ---
 
