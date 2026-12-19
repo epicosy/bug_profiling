@@ -11,7 +11,7 @@ data_path = root_path / "data"
 figures_path = root_path / "figures"
 
 # Load dataset
-dataset_path = data_path / "dataset.csv"
+dataset_path = data_path / "final_dataset.csv"
 dataset = pd.read_csv(dataset_path)
 
 functional_area_families = {
@@ -73,7 +73,7 @@ def plot_heatmap_figure(cause_type, x_col, y_col, save=True):
     counts, percentages = create_heatmap_data(filtered_data, y_col, x_col)
 
     # Load sankey.json to get colors
-    config_path = root_path / "config" / "plots" / "sankey.json"
+    config_path = root_path / "config" / "sankey.json"
     with open(config_path, 'r') as f:
         sankey_config = json.load(f)
 

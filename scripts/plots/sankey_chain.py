@@ -13,60 +13,14 @@ config_path = root_path / "config"
 # Load sankey style configuration
 sankey_config_path = config_path / "sankey.json"
 
-functional_area_families = {
-    "File Processing": "Data Processing",
-    "Number Processing": "Data Processing",
-    "String Processing": "Data Processing",
-    "Authentication": "Security Mechanisms",
-    "Security Enforcement": "Security Mechanisms"
-}
-
-operation_families = {
-    "Validation": "Data Checks",
-    "Verification": "Data Checks",
-    "Sanitization": "Data Checks",
-    "Calculation": "Data Type",
-    "Call": "Data Type",
-    "Evaluation": "Data Type",
-    "Declaration": "Data Type"
-}
-
 with open(sankey_config_path, 'r') as f:
     sankey_config = json.load(f)
 
-dataset_path = data_path / "dataset.csv"
+dataset_path = data_path / "final_dataset.csv"
 
 dataset = pd.read_csv(dataset_path)
 dataset = dataset[dataset["cause_label"] != '-']
 dataset["primary_impact_label"] = dataset["primary_impact_label"].apply(lambda x: "DoS" if x == "Denial of Service" else x)
-
-dataset["functional_family"] = dataset["functional_area"].apply(lambda x: functional_area_families[x] if x in functional_area_families else x)
-dataset["operation_family"] = dataset["operation_label"].apply(lambda x: operation_families[x] if x in operation_families else x)
-
-missing_df = dataset[dataset["cause_label"] == "Missing"]
-incorrect_df = dataset[dataset["cause_label"] == "Incorrect"]
-data_processing_df = dataset[dataset["functional_family"] == "Data Processing"]
-
-missing_data_processing_df = data_processing_df[data_processing_df["cause_label"] == "Missing"]
-incorrect_data_processing_df = data_processing_df[data_processing_df["cause_label"] == "Incorrect"]
-
-m1_profile = missing_data_processing_df[
-    (missing_data_processing_df["operation_family"] == "Data Checks") &
-    (missing_data_processing_df["language"] == "PHP") & (missing_data_processing_df["software_type"] == "Web App")
-]
-
-i1_profile = incorrect_data_processing_df[
-    (incorrect_data_processing_df["operation_family"] == "Data Type") &
-    (incorrect_data_processing_df["language"] == "C")
-]
-
-print("M1", m1_profile[["error_label", "primary_impact_label"]].value_counts())
-print("I1", i1_profile[["error_label", "primary_impact_label"]].value_counts())
-print("Missing -> Error", missing_df[["error_label"]].value_counts())
-print("Missing -> Failure", missing_df[["primary_impact_label"]].value_counts())
-print("Incorrect -> Error", incorrect_df[["error_label"]].value_counts())
-print("Incorrect -> Failure", incorrect_df[["primary_impact_label"]].value_counts())
-
 
 dataset_size = len(dataset)
 print(f"Total CVEs: {dataset_size}")
