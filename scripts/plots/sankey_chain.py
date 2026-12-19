@@ -60,7 +60,7 @@ def create_sankey_data():
     operation_node_labels = []
     for operation, count in operation_nodes:
         percentage = (count / dataset_size) * 100
-        operation_node_labels.append(f"<span style='{box_style}'><b>{operation}</b><br>{count:,} ({percentage:.1f}%)</span>")
+        operation_node_labels.append(f"<span style='{box_style}'><b>{operation}</b> - {count:,} ({percentage:.1f}%)</span>")
 
     # Process error nodes
     error_node_labels = []
@@ -131,7 +131,7 @@ def create_sankey_data():
         # Cause nodes
         0.03, 0.03,
         # Operation nodes
-        0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33,
+        0.30, 0.30, 0.30, 0.30, 0.30, 0.30, 0.30, 0.30, 0.30,
         # Error nodes
         0.66, 0.66, 0.66,
         # Failure nodes
@@ -145,11 +145,11 @@ def create_sankey_data():
         # Cause nodes
         0.75, 0.27,
         # Operation nodes
-        0.75, 0.92, 0.60, 0.05, 0.37, 0.26, 0.16, 0.48,
+        0.75, 0.92, 0.60, 0.43, 0.13, 0.03, 0.51, 0.23, 0.33,
         # Error nodes
-        0.80, 0.50, 0.2,
+        0.80, 0.45, 0.15,
         # Failure nodes
-        0.70, 0.40, 0.13, 0.27,
+        0.80, 0.55, 0.10, 0.35,
         # Dummy node
         0.5
     ]
@@ -181,7 +181,7 @@ def plot_sankey_diagram():
     fig = go.Figure()
 
     # Define layer information
-    layer_positions = [0.03, 0.33, 0.66, 0.99]
+    layer_positions = [0.03, 0.30, 0.66, 0.99]
     layer_names = ["Cause", "Operation", "Error", "Failure"]
 
     # Use specified colors
@@ -255,7 +255,7 @@ def plot_sankey_diagram():
         paper_bgcolor=theme['bgcolor'],
         plot_bgcolor=theme['bgcolor'],
         width=1100,
-        height=600,
+        height=450,
         margin=dict(l=30, r=160, t=80, b=5)  # Increased top margin to accommodate labels
     )
 
@@ -264,10 +264,10 @@ def plot_sankey_diagram():
         if i < len(layer_names):
             fig.add_annotation(
                 x=x_pos,
-                y=1.04,  # Position above the plot
+                y=1.07,  # Position above the plot
                 text=layer_names[i],
                 showarrow=False,
-                font=dict(size=34, color='white'),
+                font=dict(size=28, color='white'),
                 bgcolor=layer_colors[i],
                 bordercolor='black',
                 borderwidth=1,
