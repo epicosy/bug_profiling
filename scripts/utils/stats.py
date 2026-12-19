@@ -39,3 +39,6 @@ for op_class, ops in op_class.items():
             print(f"\tOperation: {operation}, CVEs: {op_cves}")
 
 print(len(total))
+
+multi_impact_cases = dataset[dataset["secondary_impact_labels"] != "-"]
+print(multi_impact_cases["primary_impact_label"].value_counts())
