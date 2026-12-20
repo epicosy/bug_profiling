@@ -82,8 +82,11 @@ def compute_rq1_profiles(dataset=None):
 
         grouped = (
             sub_df.groupby(columns)
-            .size()
-            .reset_index(name="count")
+            .agg(
+                count=("repo_path", "size"),
+                projects=("repo_path", "nunique"),
+            )
+            .reset_index()
         )
         grouped = grouped.sort_values(
             by=["count"] + columns,
@@ -102,6 +105,7 @@ def compute_rq1_profiles(dataset=None):
                     "functional category": row["functional_family"],
                     "language": row["language"],
                     "support": f"{pct:.1f}% ({count})",
+                    "projects": int(row["projects"]),
                 }
             )
 
